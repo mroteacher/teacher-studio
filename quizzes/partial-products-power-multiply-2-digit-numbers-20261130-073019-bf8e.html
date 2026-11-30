@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Partial Products Power: Multiply 2-Digit Numbers</title>
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#1d2433;--muted:#5b6475;--line:#d8dde8;--blue:#2563eb;--green:#15803d;--greenbg:#e8f6ec;--red:#b91c1c;--redbg:#fdecec}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.5rem;margin:8px 0 2px}.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);margin-bottom:8px}
+.q{font-size:1.25rem;font-weight:600;margin:8px 0 14px}
+.choice{display:block;width:100%;text-align:left;font:inherit;padding:14px 16px;margin:8px 0;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.choice:not(:disabled):hover{border-color:var(--blue)}.choice:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.choice.right{border-color:var(--green);background:var(--greenbg)}.choice.wrong{border-color:var(--red);background:var(--redbg)}
+.choice:disabled{cursor:default;color:var(--ink)}.fb{margin-top:12px;padding:12px;border-radius:10px}.fb.right{background:var(--greenbg)}.fb.wrong{background:var(--redbg)}
+.btn{font:inherit;font-weight:600;padding:12px 18px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.btn.ghost{background:#eef2ff;color:var(--blue)}.row{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.done{text-align:center}.big{font-size:2rem;font-weight:700;margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Partial Products Power: Multiply 2-Digit Numbers</h1>
+<p class="sub">Grade 4 · Module 8, Lesson 4: Multiply Using Partial Products</p>
+<div class="card" id="card" aria-live="polite"></div>
+</main>
+<script>
+var QUIZ={"title":"Partial Products Power: Multiply 2-Digit Numbers","questions":[{"question":"Use partial products to find 23 × 14. Which answer is right?","choices":["322","312","92","332"],"answer":0,"explanation":"Break it apart: 20 × 10 = 200, 20 × 4 = 80, 3 × 10 = 30, 3 × 4 = 12. Then add: 200 + 80 + 30 + 12 = 322."},{"question":"About how much is 58 × 31? Round each number to the nearest ten to estimate.","choices":["1,500","1,800","2,400","180"],"answer":1,"explanation":"58 rounds to 60 and 31 rounds to 30. Then 60 × 30 = 1,800."},{"question":"To find 47 × 26 with partial products, which four partial products do you add?","choices":["800 + 140 + 240 + 42","800 + 14 + 24 + 42","80 + 140 + 240 + 42","800 + 140 + 24 + 42"],"answer":0,"explanation":"Multiply each part: 40 × 20 = 800, 40 × 6 = 240, 7 × 20 = 140, 7 × 6 = 42. Remember the zeros when you multiply tens!"},{"question":"Lily reads 25 pages each day for 32 days. How many pages does she read in all?","choices":["600","800","810","750"],"answer":1,"explanation":"Use partial products: 20 × 30 = 600, 20 × 2 = 40, 5 × 30 = 150, 5 × 2 = 10. Add them: 600 + 40 + 150 + 10 = 800."},{"question":"A farm packs 68 boxes of apples. Each box holds 43 apples. How many apples are packed in all?","choices":["2,904","2,744","2,924","3,024"],"answer":2,"explanation":"Find 68 × 43: 60 × 40 = 2,400, 60 × 3 = 180, 8 × 40 = 320, 8 × 3 = 24. Add: 2,400 + 180 + 320 + 24 = 2,924."}]};
+(function(){
+var i=0,score=0,card=document.getElementById("card");
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function speak(text){try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.rate=0.9;window.speechSynthesis.speak(u);}catch(e){}}
+function show(){
+ card.textContent="";
+ if(i>=QUIZ.questions.length){return finish();}
+ var q=QUIZ.questions[i],answered=false;
+ var top=el("div","top");top.appendChild(el("span",null,"Question "+(i+1)+" of "+QUIZ.questions.length));
+ var hear=el("button","btn ghost","🔊 Read to me");hear.type="button";
+ hear.onclick=function(){speak(q.question+". "+q.choices.map(function(c,k){return "Choice "+"ABCD"[k]+". "+c;}).join(". "));};
+ top.appendChild(hear);card.appendChild(top);
+ card.appendChild(el("div","q",q.question));
+ var buttons=[];
+ q.choices.forEach(function(c,k){
+  var b=el("button","choice","ABCD"[k]+".  "+c);b.type="button";
+  b.onclick=function(){
+   if(answered)return;answered=true;
+   buttons.forEach(function(x){x.disabled=true;});
+   var right=(k===q.answer);if(right)score++;
+   b.classList.add(right?"right":"wrong");buttons[q.answer].classList.add("right");
+   var fb=el("div","fb "+(right?"right":"wrong"),(right?"✅ Yes! ":"Not quite. The answer is "+"ABCD"[q.answer]+". ")+q.explanation);
+   card.appendChild(fb);
+   var row=el("div","row");var next=el("button","btn",i+1<QUIZ.questions.length?"Next question →":"See my score →");next.type="button";
+   next.onclick=function(){i++;show();};row.appendChild(next);card.appendChild(row);next.focus();
+  };
+  buttons.push(b);card.appendChild(b);
+ });
+}
+function finish(){
+ var d=el("div","done");d.appendChild(el("p",null,"You finished!"));
+ d.appendChild(el("div","big",score+" of "+QUIZ.questions.length+" right"));
+ var again=el("button","btn","Try again");again.type="button";again.onclick=function(){i=0;score=0;show();};
+ d.appendChild(again);card.appendChild(d);
+}
+show();
+})();
+</script>
+</body>
+</html>
