@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Partial Products Practice Quiz — printable</title>
+<style>
+@page{size:letter;margin:0}
+:root{--ink:#111;--muted:#555;--blue:#2563eb;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f4;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{padding:16px 0}
+.bar{max-width:8.5in;margin:0 auto 16px;background:#fff;border:1px solid #d8dde8;border-radius:12px;padding:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-weight:600;padding:10px 16px;border-radius:10px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.btn.ghost{background:#eef2ff;color:var(--blue)}
+.tip{color:var(--muted);font-size:14px;width:100%}
+.pg{width:8.5in;height:11in;padding:0.5in;margin:0 auto 16px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);overflow:hidden;display:flex;flex-direction:column}
+.pg.measure{height:auto;visibility:hidden;position:absolute;left:-9999px;top:0}
+.pgbody{flex:1 1 auto;display:flex;flex-direction:column}
+.title{font-size:24px;font-weight:700;margin:0}
+.sub{color:var(--muted);margin:2px 0 6px}
+.run{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;border-bottom:1px solid #ccc;padding-bottom:4px}
+.foot{color:var(--muted);font-size:12px;text-align:center;padding-top:4px}
+.name{display:flex;flex-wrap:wrap;gap:6px 28px;margin:6px 0 4px;font-size:17px}
+.line{display:inline-block;border-bottom:1.5px solid var(--ink);width:2.8in;height:1.2em;vertical-align:bottom}
+.line.short{width:1.4in}
+.pq{flex:1 1 auto;display:flex;flex-direction:column;break-inside:avoid;page-break-inside:avoid;padding:10px 0 12px;border-top:1px solid #ccc}
+.qt{font-size:18px;font-weight:600;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:17px}
+.opt{display:flex;align-items:center;gap:10px}
+.bubble{width:20px;height:20px;border:2px solid var(--ink);border-radius:50%;flex:none}
+.work{flex:1 1 auto;min-height:0.7in;border:1.5px dashed #aaa;border-radius:8px;margin-top:8px;color:#888;font-size:13px;padding:3px 8px}
+.ans{font-size:18px;font-weight:700}
+.kq{color:var(--muted);font-size:14px;margin:2px 0 4px}
+.why{font-size:15px}
+.am{display:grid;margin:4px 0 16px;max-width:440px;overflow-x:auto}.am .lab{font-weight:700;color:var(--blue);text-align:center;padding:2px 6px;align-self:end}.am .lab.side{align-self:center;text-align:right;padding-right:10px}.am .box{border:2px solid var(--ink);margin:-1px 0 0 -1px;display:flex;align-items:center;justify-content:center;font-weight:700;background:#eef4ff;padding:4px}.am .box.alt{background:#fff7e0}.am .box.unk{background:#fff;border-style:dashed;color:var(--red);font-size:1.4rem}.am .box.shown{color:var(--green);font-size:inherit}
+.am{zoom:0.8;margin:2px 0 8px}.am .box{background:#fff}.am .box.alt{background:#f1f1f1}.am .box.unk{background:#fff}
+@media print{.bar{display:none}body{background:#fff}main{padding:0}.pg{margin:0;box-shadow:none;break-before:page;page-break-before:always}body.only-sheet .key{display:none}body.only-key .sheet{display:none}.am .box,.am .box.alt{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main id="page"></main>
+<script>
+var QUIZ={"title":"Partial Products Practice Quiz","subtitle":"Grade 4 · Module 5, Lesson 4: Multiply Using Partial Products","questions":[{"question":"What are the partial products for 3 × 42?","choices":["120 and 6","12 and 6","120 and 2","40 and 6"],"answer":0,"explanation":"3 × 40 = 120 and 3 × 2 = 6. So the partial products are 120 and 6."},{"question":"Estimate 5 × 61 by rounding 61 to the nearest ten.","choices":["300","350","30","305"],"answer":0,"explanation":"61 rounds to 60. Then 5 × 60 = 300."},{"question":"Use partial products to find 4 × 63.","choices":["252","242","2,412","312"],"answer":0,"explanation":"4 × 60 = 240 and 4 × 3 = 12. Then 240 + 12 = 252."},{"question":"Maya reads 27 pages each day. How many pages does she read in 6 days?","choices":["162","122","1,242","132"],"answer":0,"explanation":"6 × 20 = 120 and 6 × 7 = 42. Then 120 + 42 = 162."},{"question":"Which is a partial product for 7 × 234?","choices":["1,400","140","28","2,100"],"answer":0,"explanation":"7 × 200 = 1,400. The other partial products are 7 × 30 = 210 and 7 × 4 = 28, so 28 is also one, but 1,400 is the hundreds part. Check: 140 and 2,100 are not partial products."},{"question":"Estimate 6 × 389 by rounding 389 to the nearest hundred.","choices":["2,400","1,800","240","2,340"],"answer":0,"explanation":"389 rounds to 400. Then 6 × 400 = 2,400."},{"question":"Use partial products to find 5 × 146.","choices":["730","530","720","5,230"],"answer":0,"explanation":"5 × 100 = 500, 5 × 40 = 200, and 5 × 6 = 30. Then 500 + 200 + 30 = 730."},{"question":"A farm packs 8 boxes. Each box has 215 apples. How many apples are there?","choices":["1,720","1,640","1,620","1,780"],"answer":0,"explanation":"8 × 200 = 1,600, 8 × 10 = 80, and 8 × 5 = 40. Then 1,600 + 80 + 40 = 1,720."},{"question":"Leo finds 9 × 352 with partial products. He writes 2,700 + 450 + 18. What is his mistake?","choices":["9 × 50 should be 450, but he is right; his 9 × 2 is right too, so his 9 × 300 is wrong","He wrote the wrong partial product for 9 × 50","He wrote the wrong partial product for 9 × 2","He has no mistake"],"answer":3,"explanation":"9 × 300 = 2,700, 9 × 50 = 450, and 9 × 2 = 18. All are right, so the sum 3,168 is correct."},{"question":"Use partial products to find 3 × 2,416.","choices":["7,248","6,248","7,218","6,348"],"answer":0,"explanation":"3 × 2,000 = 6,000, 3 × 400 = 1,200, 3 × 10 = 30, and 3 × 6 = 18. Then 6,000 + 1,200 + 30 + 18 = 7,248."},{"question":"Which is the product of 4 × 1,738?","choices":["6,952","4,952","6,852","6,932"],"answer":0,"explanation":"4 × 1,000 = 4,000, 4 × 700 = 2,800, 4 × 30 = 120, and 4 × 8 = 32. Add them to get 6,952."},{"question":"A school prints 7 sets of flyers. Each set has 3,265 flyers. How many flyers is that?","choices":["22,855","21,855","22,455","21,425"],"answer":0,"explanation":"7 × 3,000 = 21,000, 7 × 200 = 1,400, 7 × 60 = 420, and 7 × 5 = 35. Then 21,000 + 1,400 + 420 + 35 = 22,855."}]};
+(function(){
+var root=document.getElementById("page");
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function fmt(n){return Number(n).toLocaleString("en-US");}
+function drawArea(a,revealAll){
+ var maxTop=Math.max.apply(null,a.top),maxSide=Math.max.apply(null,a.side);
+ var g=el("div","am");g.setAttribute("role","img");
+ g.style.gridTemplateColumns="auto "+a.top.map(function(v){
+  var chars=fmt(v).length;a.side.forEach(function(sv){chars=Math.max(chars,fmt(sv*v).length);});
+  return "minmax(max(52px,"+(chars*1.1+1.4).toFixed(1)+"ch),"+(1+3*v/maxTop).toFixed(2)+"fr)";
+ }).join(" ");
+ g.style.gridTemplateRows="auto "+a.side.map(function(v){return Math.round(48+52*v/maxSide)+"px";}).join(" ");
+ g.appendChild(el("div",null,""));
+ a.top.forEach(function(v){g.appendChild(el("div","lab",fmt(v)));});
+ var unknown=[],said=[];
+ function words(){return "The area model has "+a.top.map(fmt).join(" and ")+" on top, and "+a.side.map(fmt).join(" and ")+" on the side. The boxes are "+said.join(", ")+".";}
+ a.side.forEach(function(sv,r){
+  g.appendChild(el("div","lab side",fmt(sv)));
+  a.top.forEach(function(tv,c){
+   var k=r*a.top.length+c,val=fmt(sv*tv),hid=a.hidden.indexOf(k)>=0;
+   var b=el("div","box"+((r+c)%2?" alt":"")+(hid?" unk":""),hid?(revealAll?"? = "+val:"?"):val);
+   if(hid)unknown.push({b:b,val:val,k:k});said.push(hid&&!revealAll?"question mark":val);g.appendChild(b);
+  });
+ });
+ g.setAttribute("aria-label",words());
+ return {node:g,words:words,reveal:function(){unknown.forEach(function(u){u.b.textContent=u.val;u.b.classList.add("shown");said[u.k]=u.val;});g.setAttribute("aria-label",words());}};
+}
+var planPages=function planPages_(heights, firstCap, restCap) {
+  var n = heights.length;
+  if (n === 0) return [[]];
+  var pageCount = 1, used = 0, cap = firstCap, i;
+  for (i = 0; i < n; i++) {
+    if (used > 0 && used + heights[i] > cap) { pageCount++; used = 0; cap = restCap; }
+    used += heights[i];
+  }
+  var INF = Number.MAX_VALUE, best = [], from = [], p, j, s;
+  for (p = 0; p <= pageCount; p++) {
+    best.push([]); from.push([]);
+    for (j = 0; j <= n; j++) { best[p].push(INF); from[p].push(-1); }
+  }
+  best[0][0] = 0;
+  for (p = 1; p <= pageCount; p++) {
+    var c = p === 1 ? firstCap : restCap;
+    for (j = 1; j <= n; j++) {
+      var load = 0;
+      for (s = j - 1; s >= 0; s--) {
+        load += heights[s];
+        if (load > c && s < j - 1) break;
+        if (best[p - 1][s] === INF) continue;
+        var left = Math.max(0, c - load);
+        var cost = best[p - 1][s] + left * left;
+        if (cost < best[p][j]) { best[p][j] = cost; from[p][j] = s; }
+      }
+    }
+  }
+  var pages = [], end = n;
+  for (p = pageCount; p >= 1; p--) {
+    var start = from[p][end], page = [];
+    for (j = start; j < end; j++) page.push(j);
+    pages.unshift(page);
+    end = start;
+  }
+  return pages;
+};
+var CONTENT_H=10*96,SAFE=12;
+function printOnly(cls){document.body.className=cls;window.print();}
+window.addEventListener("afterprint",function(){document.body.className="";});
+var bar=el("div","bar");
+var b1=el("button","btn","🖨️ Print the student sheet");b1.type="button";b1.onclick=function(){printOnly("only-sheet");};
+var b2=el("button","btn ghost","🖨️ Print the answer key");b2.type="button";b2.onclick=function(){printOnly("only-key");};
+bar.appendChild(b1);bar.appendChild(b2);
+bar.appendChild(el("div","tip","To keep a PDF file instead: press a button, then choose \u201cSave as PDF\u201d where it says Destination."));
+root.appendChild(bar);
+function paginate(section,firstHead,runText,footText,blocks){
+ var m=el("div","pg measure");root.appendChild(m);
+ var run=el("div","run");run.appendChild(el("span",null,runText));run.appendChild(el("span",null,""));
+ var foot=el("div","foot","x");
+ m.appendChild(firstHead);m.appendChild(run);m.appendChild(foot);
+ blocks.forEach(function(b){m.appendChild(b);});
+ var hFirst=firstHead.offsetHeight,hRun=run.offsetHeight,hFoot=foot.offsetHeight;
+ var heights=blocks.map(function(b){return b.offsetHeight;});
+ root.removeChild(m);
+ var plan=planPages(heights,CONTENT_H-hFirst-hFoot-SAFE,CONTENT_H-hRun-hFoot-SAFE);
+ plan.forEach(function(idx,k){
+  var pg=el("div","pg");
+  if(k===0){pg.appendChild(firstHead);}
+  else{var r=el("div","run");r.appendChild(el("span",null,runText));r.appendChild(el("span",null,"Name ________________"));pg.appendChild(r);}
+  var body=el("div","pgbody");idx.forEach(function(i){body.appendChild(blocks[i]);});pg.appendChild(body);
+  pg.appendChild(el("div","foot",footText+(k+1)+" of "+plan.length));
+  section.appendChild(pg);
+ });
+ root.appendChild(section);
+}
+var n=QUIZ.questions.length;
+var head=el("div","head");
+head.appendChild(el("h1","title",QUIZ.title));
+if(QUIZ.subtitle)head.appendChild(el("p","sub",QUIZ.subtitle));
+var nm=el("div","name");
+var a=el("span",null,"Name ");a.appendChild(el("span","line"));nm.appendChild(a);
+var d=el("span",null,"Date ");d.appendChild(el("span","line short"));nm.appendChild(d);
+head.appendChild(nm);
+var qs=QUIZ.questions.map(function(q,i){
+ var box=el("div","pq");box.appendChild(el("div","qt",(i+1)+". "+q.question));
+ if(q.area)box.appendChild(drawArea(q.area,false).node);
+ var o=el("div","opts");
+ q.choices.forEach(function(c,k){var r=el("div","opt");r.appendChild(el("span","bubble"));r.appendChild(el("span",null,"ABCD"[k]+".  "+c));o.appendChild(r);});
+ box.appendChild(o);box.appendChild(el("div","work","Work space"));return box;
+});
+paginate(el("section","sheet"),head,QUIZ.title,"Page ",qs);
+var khead=el("div","head");
+khead.appendChild(el("h1","title","Answer Key \u2014 "+QUIZ.title));
+khead.appendChild(el("p","sub",(QUIZ.subtitle?QUIZ.subtitle+" \u00b7 ":"")+n+(n===1?" question":" questions")));
+var ks=QUIZ.questions.map(function(q,i){
+ var box=el("div","pq");
+ box.appendChild(el("div","ans",(i+1)+". "+"ABCD"[q.answer]+"  "+q.choices[q.answer]));
+ box.appendChild(el("div","kq",q.question));
+ if(q.area)box.appendChild(drawArea(q.area,true).node);
+ box.appendChild(el("div","why",q.explanation));return box;
+});
+paginate(el("section","key"),khead,"Answer Key \u2014 "+QUIZ.title,"Answer key \u00b7 page ",ks);
+})();
+</script>
+</body>
+</html>
