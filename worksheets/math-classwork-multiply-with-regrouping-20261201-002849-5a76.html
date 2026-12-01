@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Math Classwork: Multiply with Regrouping</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+@page{size:letter;margin:0}
+:root{--ink:#1d1d1f;--soft:#555;--line:#bbb;--tint:#f3f1ec;--accent:#1f6f6b;--red:#c62828;--blue:#1a3fbf;--key:#0f766e;--keybg:#e3f1ef}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e7e2;color:var(--ink);font:15px/1.42 Lexend,"Trebuchet MS",system-ui,sans-serif}
+main{padding:16px 0}
+.bar{max-width:8.5in;margin:0 auto 14px;background:#fff;border:1px solid #d8d4cc;border-radius:12px;padding:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-weight:700;padding:10px 16px;border-radius:10px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+.btn.ghost{background:#e3f1ef;color:var(--accent)}
+.tip{color:var(--soft);font-size:13.5px;width:100%}
+.label{max-width:8.5in;margin:18px auto 6px;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:18px;color:#444}
+.pg{width:8.5in;height:11in;padding:0.45in 0.5in;margin:0 auto 16px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.15);overflow:hidden;display:flex;flex-direction:column}
+.pg.measure{height:auto;visibility:hidden;position:absolute;left:-9999px;top:0}
+.pgbody{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+header.top{display:flex;justify-content:space-between;gap:16px;border-bottom:3px solid var(--ink);padding-bottom:5px;margin-bottom:6px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:24px;margin:0;line-height:1.1}
+.sub{color:var(--soft);font-size:12.5px;margin-top:3px}
+.namebox{font-size:13px;white-space:nowrap;text-align:right;line-height:2}
+.namebox span{display:inline-block;border-bottom:1px solid var(--ink);width:160px}
+.what{border:2px solid var(--accent);border-radius:10px;padding:6px 12px 7px;margin:4px 0 4px}
+.what-tag{display:inline-block;background:var(--accent);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2px 8px;border-radius:8px}
+.what p{margin:3px 0 0;font-size:15px;line-height:1.4}.what .will{font-weight:700;font-size:16px}
+.run{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--soft);border-bottom:2px solid var(--ink);padding-bottom:3px;margin-bottom:6px}
+.run .nm span{display:inline-block;border-bottom:1px solid var(--ink);width:140px}
+.foot{font-size:11px;color:var(--soft);text-align:center;padding-top:4px}
+h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:18.5px;margin:6px 0 2px;display:flex;align-items:center;gap:8px}
+h2 .num{background:var(--ink);color:#fff;border-radius:6px;padding:0 7px;height:24px;display:inline-flex;align-items:center;font-family:Lexend,sans-serif;font-size:12px;flex:none}
+h2 .std{font-family:Lexend,sans-serif;font-size:11px;font-weight:400;color:var(--soft);margin-left:auto}
+.how{color:var(--soft);font-size:14px;margin:0 0 4px}
+.ex-box{background:var(--tint);border-left:5px solid var(--accent);padding:6px 12px;display:flex;gap:12px;align-items:flex-start;margin:0 0 6px;font-size:14.5px}
+.ex-tag{background:var(--accent);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2px 7px;border-radius:8px;flex:none;margin-top:3px}
+.ex-body{flex:1;min-width:0}
+.pblock{flex:1 1 auto;display:flex;flex-direction:column}
+.row{flex:1 1 auto;display:grid;grid-template-rows:1fr;gap:8px 10px;margin:0 0 8px}
+.pgbody>:last-child,.pgbody>.pblock:last-child>.row:last-child{margin-bottom:0}
+.card{border:1px solid var(--line);border-radius:8px;padding:8px 10px 10px 40px;position:relative;display:flex;flex-direction:column;min-width:0;font-size:16px}
+.card .n{position:absolute;left:7px;top:8px;font-weight:700;font-size:12px;line-height:1;background:var(--ink);color:#fff;border-radius:6px;padding:4px 5px;min-width:26px;text-align:center}
+.body{flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
+.body p{margin:2px 0}
+.work{flex:1 1 auto;min-height:0.55in;border:1.5px dashed #bbb;border-radius:6px;margin-top:6px}
+.blank{display:inline-block;border-bottom:1.5px solid var(--ink);min-width:66px;height:1.35em;vertical-align:bottom;text-align:center;padding:0 4px}
+.blank.sm{min-width:40px}.blank.lg{min-width:120px}
+.boxes{display:inline-flex;gap:2px;vertical-align:middle}
+.box{display:inline-flex;width:26px;height:28px;border:1.5px solid #888;border-radius:4px;align-items:center;justify-content:center;font-size:17px;margin:1px}
+table.vt{border-collapse:collapse;font-size:18px;margin:2px 0}
+table.vt td{width:24px;min-width:24px;height:27px;text-align:center;padding:0 1px}
+table.vt td .box{margin:0}
+table.vt td.op{font-weight:700}
+.body table{align-self:center}.ex-body .body table{align-self:flex-start}
+.mk{display:flex;justify-content:center;margin:4px 0}.ex-body .mk{justify-content:flex-start}
+.circ{display:inline-flex;width:24px;height:24px;border:2px solid;border-radius:50%;align-items:center;justify-content:center;line-height:1}
+.circ.red{border-color:var(--red)}.circ.blue{border-color:var(--blue)}
+table.vt tr.carry td{height:20px}
+.box.small{width:17px;height:17px;font-size:11.5px;border-width:1.5px}.box.small.red{border-color:var(--red)}.box.small.blue{border-color:var(--blue)}
+table.vt td.printed{color:var(--soft)}
+.am2{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.am2t{border-collapse:collapse}.am2t th{font-weight:700;font-size:16px;padding:2px 8px;text-align:center}.am2t th.side{text-align:right}
+.am2t td{border:1.5px solid var(--ink);width:96px;height:52px;text-align:center;vertical-align:top;padding:3px 4px}
+.am2t .lbl{font-size:12px;color:var(--soft)}.am2t .blank{min-width:64px;font-weight:700}.am2t .given{font-weight:700;color:var(--ink)}
+.am2t td.t1{background:#e3f0ec}.am2t td.t2{background:#e8e4f3}.am2t td.t3{background:#fbf1dc}.am2t td.t4{background:#f6e6e8}
+.am2t td.t5{background:#e3f0ec}.am2t td.t6{background:#e8e4f3}.am2t td.t7{background:#fbf1dc}.am2t td.t8{background:#f6e6e8}
+.am2sum{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.am2sum .sl{display:flex;gap:6px;align-items:flex-end}
+.am2sum .sl.last{border-bottom:2px solid var(--ink);padding-bottom:3px}.am2sum .plus{font-weight:700}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table.vt td.hint{width:auto;text-align:left;font-size:12.5px;font-weight:700;padding-left:8px;white-space:nowrap}
+table.vt tr.opline td:not(.hint){border-bottom:2px solid var(--ink)}
+table.vt tr.rule-above td:not(.hint){border-top:2px solid var(--ink)}
+.red{color:var(--red)}.blue{color:var(--blue)}.kv{font-weight:700;color:var(--accent)}
+ol.steps{margin:3px 0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;margin:2px 0}
+ol.steps li::before{content:counter(s);display:inline-block;width:18px;height:18px;line-height:18px;border-radius:50%;background:var(--accent);color:#fff;text-align:center;font-size:11.5px;font-weight:700;margin-right:6px}
+ul.choices{list-style:none;padding:0;margin:4px 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+ul.choices li{display:flex;align-items:center;gap:7px;padding:1px 4px}
+.bub{width:18px;height:18px;border:2px solid var(--ink);border-radius:50%;flex:none}
+.let{font-weight:700}
+.frame{margin-top:4px}
+.side{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.grid{display:grid;margin-top:6px;border:1px solid #cfcfcf}
+.grid i{display:block;border:1px solid #e2e2e2;height:22px}
+.body svg,.ex-body svg{max-width:100%;height:auto;display:block;margin:4px 0}
+.ans{visibility:hidden}
+.key .ans{visibility:visible;color:var(--key);font-weight:700}
+.ex-body .ans{visibility:visible;color:inherit;font-weight:inherit}.ex-body svg .ans{fill:currentColor}
+.keywork{visibility:hidden}.work .keywork{padding:4px 8px;font-size:14.5px}
+.key .keywork{visibility:visible;color:var(--key)}
+.keywork ol.steps li::before{background:var(--key)}
+.key svg .ans{fill:var(--key)}
+.key ul.choices li.right{background:var(--keybg);border-radius:6px;font-weight:700}
+.key ul.choices li.right .bub{background:var(--key);border-color:var(--key)}
+@media print{.bar{display:none}main{zoom:1!important}body{background:#fff}main{padding:0}.label{display:none}.pg{margin:0;box-shadow:none;break-before:page;page-break-before:always}body.only-sheet .key{display:none}body.only-key .sheet{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main id="page"></main>
+<script>
+var WS={"title":"Math Classwork: Multiply with Regrouping","goal":"We will estimate, then multiply 2-digit numbers by 2-digit numbers using the standard way with regrouping.","why":"Regrouping keeps every digit in the right place, so big products come out right. Estimating first tells us if our answer makes sense.","subtitle":"Grade 4 · Module 8, Lesson 5: Multiply with Regrouping","parts":[{"title":"Use the Helpers","standard":"4.NBT.5","directions":"Estimate first. Then multiply. Use the helper notes.","columns":2,"example_html":"\u003cdiv class=\"side\"\u003e\u003cdiv\u003e\u003cp\u003e\u003cb class=\"kv\"\u003eEstimate:\u003c/b\u003e 36 rounds to 40. 27 rounds to 30. 40 × 30 = 1,200\u003c/p\u003e\u003cdiv class=\"mk\" data-kind=\"vmult\" data-a=\"36\" data-b=\"27\" data-way=\"regroup\" data-helpers=\"yes\"\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv\u003e\u003col class=\"steps\"\u003e\u003cli\u003e\u003cspan class=\"red\"\u003eOnes:\u003c/span\u003e 36 × 7 = 252\u003c/li\u003e\u003cli\u003e\u003cspan class=\"blue\"\u003eTens:\u003c/span\u003e 36 × 2 tens = 72 tens = 720. Write the 0 first.\u003c/li\u003e\u003cli\u003eAdd: 252 + 720 = 972\u003c/li\u003e\u003cli\u003eCheck: 972 is close to 1,200, so it makes sense.\u003c/li\u003e\u003c/ol\u003e\u003c/div\u003e\u003c/div\u003e","items":["\u003cp\u003eEstimate: \u003cspan class=\"blank\"\u003e\u003cspan class=\"ans\"\u003e800\u003c/span\u003e\u003c/span\u003e\u003c/p\u003e\u003cdiv class=\"mk\" data-kind=\"vmult\" data-a=\"37\" data-b=\"24\" data-way=\"regroup\" data-helpers=\"yes\"\u003e\u003c/div\u003e\u003cdiv class=\"work\"\u003e\u003cdiv class=\"keywork\"\u003e\u003col class=\"steps\"\u003e\u003cli\u003eEstimate: 40 × 20 = 800\u003c/li\u003e\u003cli\u003e37 × 4 = 148\u003c/li\u003e\u003cli\u003e37 × 20 = 740\u003c/li\u003e\u003cli\u003e148 + 740 = 888\u003c/li\u003e\u003cli\u003e888 is close to 800. It makes sense.\u003c/li\u003e\u003c/ol\u003e\u003cdiv class=\"mk\" data-kind=\"vmult\" data-a=\"37\" data-b=\"24\" data-way=\"regroup\" data-helpers=\"yes\"\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e","\u003cp\u003eEstimate: \u003cspan class=\"blank\"\u003e\u003cspan class=\"ans\"\u003e3,000\u003c/span\u003e\u003c/span\u003e\u003c/p\u003e\u003cdiv class=\"mk\" data-kind=\"vmult\" data-a=\"58\" data-b=\"46\" data-way=\"regroup\" data-helpers=\"yes\"\u003e\u003c/div\u003e\u003cdiv class=\"work\"\u003e\u003cdiv class=\"keywork\"\u003e\u003col class=\"steps\"\u003e\u003cli\u003eEstimate: 60 × 50 = 3,000\u003c/li\u003e\u003cli\u003e58 × 6 = 348\u003c/li\u003e\u003cli\u003e58 × 40 = 2,320\u003c/li\u003e\u003cli\u003e348 + 2,320 = 2,668\u003c/li\u003e\u003cli\u003e2,668 is close to 3,000. It makes sense.\u003c/li\u003e\u003c/ol\u003e\u003cdiv class=\"mk\" data-kind=\"vmult\" data-a=\"58\" data-b=\"46\" data-way=\"regroup\" data-helpers=\"yes\"\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e"]},{"title":"On Your Own","standard":"4.NBT.5","directions":"Estimate. Then pick the product.","columns":3,"example_html":"\u003cdiv class=\"side\"\u003e\u003cdiv\u003e\u003cp\u003e\u003cb class=\"kv\"\u003eEstimate\u003c/b\u003e first. Then \u003cb class=\"kv\"\u003emultiply\u003c/b\u003e with regrouping.\u003c/p\u003e\u003cp\u003eEstimate: 50 × 40 = 2,000\u003c/p\u003e\u003cdiv class=\"mk\" data-kind=\"vmult\" data-a=\"47\" data-b=\"36\" data-way=\"regroup\" data-helpers=\"yes\"\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv\u003e\u003col class=\"steps\"\u003e\u003cli\u003eRound: 47 is about \u003cspan class=\"red\"\u003e50\u003c/span\u003e. 36 is about \u003cspan class=\"blue\"\u003e40\u003c/span\u003e. 50 × 40 = 2,000.\u003c/li\u003e\u003cli\u003eMultiply by the \u003cspan class=\"red\"\u003eones\u003c/span\u003e: 47 × 6 = 282.\u003c/li\u003e\u003cli\u003eWrite a 0. Multiply by the \u003cspan class=\"blue\"\u003etens\u003c/span\u003e: 47 × 30 = 1,410.\u003c/li\u003e\u003cli\u003eAdd: 282 + 1,410 = 1,692.\u003c/li\u003e\u003cli\u003e1,692 is close to 2,000. It makes sense!\u003c/li\u003e\u003c/ol\u003e\u003c/div\u003e\u003c/div\u003e","items":["\u003cp\u003eEstimate: \u003cspan class=\"blank sm\"\u003e\u003cspan class=\"ans\"\u003e1,500\u003c/span\u003e\u003c/span\u003e\u003c/p\u003e\u003cdiv class=\"mk\" data-kind=\"vmult\" data-a=\"53\" data-b=\"27\" data-way=\"regroup\" data-answer=\"no\"\u003e\u003c/div\u003e\u003cul class=\"choices\"\u003e\u003cli class=\"right\"\u003e1,431\u003c/li\u003e\u003cli\u003e477\u003c/li\u003e\u003cli\u003e1,411\u003c/li\u003e\u003cli\u003e14,310\u003c/li\u003e\u003c/ul\u003e\u003cdiv class=\"work\"\u003e\u003cdiv class=\"keywork\"\u003e\u003col class=\"steps\"\u003e\u003cli\u003eEstimate: 50 × 30 = 1,500\u003c/li\u003e\u003cli\u003e53 × 7 = 371\u003c/li\u003e\u003cli\u003e53 × 20 = 1,060\u003c/li\u003e\u003cli\u003e371 + 1,060 = 1,431\u003c/li\u003e\u003cli\u003e1,431 is close to 1,500. It makes sense.\u003c/li\u003e\u003c/ol\u003e\u003cdiv class=\"mk\" data-kind=\"vmult\" data-a=\"53\" data-b=\"27\" data-way=\"regroup\"\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e","\u003cp\u003eEstimate: \u003cspan class=\"blank sm\"\u003e\u003cspan class=\"ans\"\u003e3,500\u003c/span\u003e\u003c/span\u003e\u003c/p\u003e\u003cdiv class=\"mk\" data-kind=\"vmult\" data-a=\"68\" data-b=\"45\" data-way=\"regroup\" data-answer=\"no\"\u003e\u003c/div\u003e\u003cul class=\"choices\"\u003e\u003cli class=\"right\"\u003e3,060\u003c/li\u003e\u003cli\u003e612\u003c/li\u003e\u003cli\u003e2,720\u003c/li\u003e\u003cli\u003e30,600\u003c/li\u003e\u003c/ul\u003e\u003cdiv class=\"work\"\u003e\u003cdiv class=\"keywork\"\u003e\u003col class=\"steps\"\u003e\u003cli\u003eEstimate: 70 × 50 = 3,500\u003c/li\u003e\u003cli\u003e68 × 5 = 340\u003c/li\u003e\u003cli\u003e68 × 40 = 2,720\u003c/li\u003e\u003cli\u003e340 + 2,720 = 3,060\u003c/li\u003e\u003cli\u003e3,060 is close to 3,500. It makes sense.\u003c/li\u003e\u003c/ol\u003e\u003cdiv class=\"mk\" data-kind=\"vmult\" data-a=\"68\" data-b=\"45\" data-way=\"regroup\"\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e","\u003cp\u003eEstimate: \u003cspan class=\"blank sm\"\u003e\u003cspan class=\"ans\"\u003e6,300\u003c/span\u003e\u003c/span\u003e\u003c/p\u003e\u003cdiv class=\"mk\" data-kind=\"vmult\" data-a=\"87\" data-b=\"69\" data-way=\"regroup\" data-answer=\"no\"\u003e\u003c/div\u003e\u003cul class=\"choices\"\u003e\u003cli class=\"right\"\u003e6,003\u003c/li\u003e\u003cli\u003e1,305\u003c/li\u003e\u003cli\u003e5,543\u003c/li\u003e\u003cli\u003e60,030\u003c/li\u003e\u003c/ul\u003e\u003cdiv class=\"work\"\u003e\u003cdiv class=\"keywork\"\u003e\u003col class=\"steps\"\u003e\u003cli\u003eEstimate: 90 × 70 = 6,300\u003c/li\u003e\u003cli\u003e87 × 9 = 783\u003c/li\u003e\u003cli\u003e87 × 60 = 5,220\u003c/li\u003e\u003cli\u003e783 + 5,220 = 6,003\u003c/li\u003e\u003cli\u003e6,003 is close to 6,300. It makes sense.\u003c/li\u003e\u003c/ol\u003e\u003cdiv class=\"mk\" data-kind=\"vmult\" data-a=\"87\" data-b=\"69\" data-way=\"regroup\"\u003e\u003c/div\u003e\u003c/div\u003e\u003c/div\u003e"]},{"title":"Is It Reasonable?","standard":"4.NBT.5","directions":"Pick the best estimate.","columns":1,"example_html":"\u003cp\u003eWhich is the best estimate for \u003cb\u003e67 × 32\u003c/b\u003e?\u003c/p\u003e\u003col class=\"steps\"\u003e\u003cli\u003eRound 67 to the nearest ten: \u003cspan class=\"red\"\u003e70\u003c/span\u003e (the ones digit 7 is 5 or more, so round up).\u003c/li\u003e\u003cli\u003eRound 32 to the nearest ten: \u003cspan class=\"blue\"\u003e30\u003c/span\u003e (the ones digit 2 is less than 5, so round down).\u003c/li\u003e\u003cli\u003eMultiply: 70 × 30 = 2,100.\u003c/li\u003e\u003cli\u003eThe best estimate is \u003cb class=\"kv\"\u003e70 × 30\u003c/b\u003e. The real product, 2,144, is close to 2,100.\u003c/li\u003e\u003c/ol\u003e","items":["\u003cp\u003eWhich is the best estimate for \u003cb\u003e43 × 28\u003c/b\u003e?\u003c/p\u003e\u003cul class=\"choices\"\u003e\u003cli class=\"right\"\u003e40 × 30\u003c/li\u003e\u003cli\u003e40 × 10\u003c/li\u003e\u003cli\u003e50 × 50\u003c/li\u003e\u003cli\u003e30 × 20\u003c/li\u003e\u003c/ul\u003e\u003cdiv class=\"work\"\u003e\u003cdiv class=\"keywork\"\u003e\u003col class=\"steps\"\u003e\u003cli\u003e43 rounds to 40 (3 is less than 5).\u003c/li\u003e\u003cli\u003e28 rounds to 30 (8 is 5 or more).\u003c/li\u003e\u003cli\u003e40 × 30 = 1,200\u003c/li\u003e\u003cli\u003e43 × 28 = 1,204, which is close to 1,200. So 40 × 30 is the best estimate.\u003c/li\u003e\u003c/ol\u003e\u003c/div\u003e\u003c/div\u003e"]},{"title":"Word Problems","standard":"4.NBT.5","directions":"Read. Multiply. Pick the answer.","columns":1,"example_html":"\u003cp\u003eRosa buys 23 packs of stickers. Each pack has 16 stickers. How many stickers does Rosa buy?\u003c/p\u003e\u003cdiv class=\"side\"\u003e\u003cdiv\u003e\u003cdiv class=\"mk\" data-kind=\"vmult\" data-a=\"23\" data-b=\"16\" data-way=\"regroup\" data-helpers=\"yes\"\u003e\u003c/div\u003e\u003c/div\u003e\u003cdiv\u003e\u003col class=\"steps\"\u003e\u003cli\u003e\u003cb class=\"kv\"\u003eEstimate:\u003c/b\u003e 23 rounds to 20. 16 rounds to 20. 20 × 20 = 400\u003c/li\u003e\u003cli\u003e\u003cspan class=\"red\"\u003e23 × 6 = 138\u003c/span\u003e\u003c/li\u003e\u003cli\u003e\u003cspan class=\"blue\"\u003e23 × 10 = 230\u003c/span\u003e\u003c/li\u003e\u003cli\u003e138 + 230 = 368\u003c/li\u003e\u003cli\u003e368 is close to 400. It makes sense. Rosa buys \u003cb\u003e368\u003c/b\u003e stickers.\u003c/li\u003e\u003c/ol\u003e\u003c/div\u003e\u003c/div\u003e","items":["\u003cp\u003eBen buys 18 dozen eggs for the school breakfast. One dozen is 12 eggs. How many eggs does Ben buy?\u003c/p\u003e\u003cul class=\"choices\"\u003e\u003cli class=\"right\"\u003e216 eggs\u003c/li\u003e\u003cli\u003e54 eggs\u003c/li\u003e\u003cli\u003e196 eggs\u003c/li\u003e\u003cli\u003e2,160 eggs\u003c/li\u003e\u003c/ul\u003e\u003cdiv class=\"work\"\u003e\u003cdiv class=\"keywork\"\u003e\u003cdiv class=\"mk\" data-kind=\"vmult\" data-a=\"18\" data-b=\"12\" data-way=\"regroup\"\u003e\u003c/div\u003e\u003col class=\"steps\"\u003e\u003cli\u003eEstimate: 20 × 10 = 200\u003c/li\u003e\u003cli\u003e18 × 2 = 36\u003c/li\u003e\u003cli\u003e18 × 10 = 180\u003c/li\u003e\u003cli\u003e36 + 180 = 216\u003c/li\u003e\u003cli\u003e216 is close to 200. It makes sense.\u003c/li\u003e\u003c/ol\u003e\u003c/div\u003e\u003c/div\u003e","\u003cp\u003eGrace buys 34 tickets for a class trip. Each ticket costs $26. How much do the tickets cost in all?\u003c/p\u003e\u003cul class=\"choices\"\u003e\u003cli class=\"right\"\u003e$884\u003c/li\u003e\u003cli\u003e$272\u003c/li\u003e\u003cli\u003e$864\u003c/li\u003e\u003cli\u003e$8,840\u003c/li\u003e\u003c/ul\u003e\u003cdiv class=\"work\"\u003e\u003cdiv class=\"keywork\"\u003e\u003cdiv class=\"mk\" data-kind=\"vmult\" data-a=\"34\" data-b=\"26\" data-way=\"regroup\"\u003e\u003c/div\u003e\u003col class=\"steps\"\u003e\u003cli\u003eEstimate: 30 × 30 = 900\u003c/li\u003e\u003cli\u003e34 × 6 = 204\u003c/li\u003e\u003cli\u003e34 × 20 = 680\u003c/li\u003e\u003cli\u003e204 + 680 = 884\u003c/li\u003e\u003cli\u003e$884 is close to $900. It makes sense.\u003c/li\u003e\u003c/ol\u003e\u003c/div\u003e\u003c/div\u003e"]}]};
+function tsTell(m){try{if(window.parent&&window.parent!==window)window.parent.postMessage(m,"*");}catch(e){}}
+window.addEventListener("error",function(e){tsTell({tsPreview:"error",text:String(e.message||e).slice(0,200)});});
+(function(){
+var root=document.getElementById("page"),SVGNS="http://www.w3.org/2000/svg";
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+var planPages=function planPages_(heights, firstCap, restCap) {
+  var n = heights.length;
+  if (n === 0) return [[]];
+  var pageCount = 1, used = 0, cap = firstCap, i;
+  for (i = 0; i < n; i++) {
+    if (used > 0 && used + heights[i] > cap) { pageCount++; used = 0; cap = restCap; }
+    used += heights[i];
+  }
+  var INF = Number.MAX_VALUE, best = [], from = [], p, j, s;
+  for (p = 0; p <= pageCount; p++) {
+    best.push([]); from.push([]);
+    for (j = 0; j <= n; j++) { best[p].push(INF); from[p].push(-1); }
+  }
+  best[0][0] = 0;
+  for (p = 1; p <= pageCount; p++) {
+    var c = p === 1 ? firstCap : restCap;
+    for (j = 1; j <= n; j++) {
+      var load = 0;
+      for (s = j - 1; s >= 0; s--) {
+        load += heights[s];
+        if (load > c && s < j - 1) break;
+        if (best[p - 1][s] === INF) continue;
+        var left = Math.max(0, c - load);
+        var cost = best[p - 1][s] + left * left;
+        if (cost < best[p][j]) { best[p][j] = cost; from[p][j] = s; }
+      }
+    }
+  }
+  var pages = [], end = n;
+  for (p = pageCount; p >= 1; p--) {
+    var start = from[p][end], page = [];
+    for (j = start; j < end; j++) page.push(j);
+    pages.unshift(page);
+    end = start;
+  }
+  return pages;
+};
+function parsePiece(attrs) {
+  function int(x, lo, hi) {
+    if (x == null || !/^\s*-?\d{1,7}\s*$/.test(String(x))) return null;
+    var n = parseInt(x, 10);
+    return n >= lo && n <= hi ? n : null;
+  }
+  function yes(x, dflt) { return x == null || x === '' ? dflt : String(x).toLowerCase() === 'yes'; }
+  function name(x) { var s = String(x == null ? '' : x).replace(/[^A-Za-z .'-]/g, '').trim().slice(0, 14); return s; }
+  var k = String(attrs.kind || '');
+  var spec = { kind: k };
+  if (k === 'vmult') {
+    spec.a = int(attrs.a, 2, 9999); spec.b = int(attrs.b, 1, 99);
+    if (spec.a === null || spec.b === null) return { ok: false, error: 'vmult needs a (2 to 9999) and b (1 to 99).' };
+    spec.way = attrs.way === 'partial' ? 'partial' : 'regroup';
+    spec.helpers = yes(attrs.helpers, false);
+    spec.answer = yes(attrs.answer, true);
+    return { ok: true, spec: spec };
+  }
+  if (k === 'vadd' || k === 'vsub') {
+    spec.a = int(attrs.a, 1, 99999); spec.b = int(attrs.b, 1, 99999);
+    if (spec.a === null || spec.b === null) return { ok: false, error: k + ' needs a and b (1 to 99999).' };
+    if (k === 'vsub' && spec.b > spec.a) return { ok: false, error: 'vsub needs a to be at least b.' };
+    spec.answer = yes(attrs.answer, true);
+    return { ok: true, spec: spec };
+  }
+  if (k === 'area') {
+    spec.a = int(attrs.a, 2, 9999); spec.b = int(attrs.b, 1, 99);
+    if (spec.a === null || spec.b === null) return { ok: false, error: 'area needs a (2 to 9999) and b (1 to 99).' };
+    spec.give = String(attrs.give || '').split(/[\s,]+/).filter(function (x) { return /^\d+$/.test(x); }).map(Number);
+    return { ok: true, spec: spec };
+  }
+  if (k === 'bar') {
+    spec.way = attrs.way === 'more' ? 'more' : 'times';
+    spec.name1 = name(attrs.name1) || 'A'; spec.name2 = name(attrs.name2) || 'B';
+    if (spec.way === 'times') {
+      spec.v = int(attrs.v, 1, 999); spec.n = int(attrs.n, 2, 10);
+      if (spec.v === null || spec.n === null) return { ok: false, error: 'bar (times) needs v (1 to 999) and n (2 to 10).' };
+    } else {
+      spec.a = int(attrs.a, 1, 9999); spec.b = int(attrs.b, 1, 9999);
+      if (spec.a === null || spec.b === null || spec.a === spec.b) return { ok: false, error: 'bar (more) needs two different numbers a and b.' };
+    }
+    return { ok: true, spec: spec };
+  }
+  if (k === 'numline') {
+    spec.from = int(attrs.from, -9999, 99999); spec.to = int(attrs.to, -9999, 99999); spec.step = int(attrs.step, 1, 10000);
+    if (spec.from === null || spec.to === null || spec.step === null || spec.to <= spec.from) return { ok: false, error: 'numline needs from < to and a step.' };
+    var count = (spec.to - spec.from) / spec.step;
+    if (count % 1 !== 0 || count < 1 || count > 20) return { ok: false, error: 'numline: (to - from) / step must be a whole number from 1 to 20.' };
+    spec.mark = attrs.mark == null || attrs.mark === '' ? null : int(attrs.mark, spec.from, spec.to);
+    if (attrs.mark != null && attrs.mark !== '' && spec.mark === null) return { ok: false, error: 'numline: mark must be between from and to.' };
+    return { ok: true, spec: spec };
+  }
+  if (k === 'boxes') {
+    spec.value = int(attrs.value, 0, 9999999);
+    if (spec.value === null) return { ok: false, error: 'boxes needs a whole-number value.' };
+    return { ok: true, spec: spec };
+  }
+  return { ok: false, error: 'unknown piece "' + k.slice(0, 20) + '".' };
+}
+function pieceMath(spec) {
+  function digitsOf(n) { return String(n).split('').map(Number); }
+  function placeParts(n) {
+    var d = digitsOf(n), out = [];
+    for (var i = 0; i < d.length; i++) { var v = d[i] * Math.pow(10, d.length - 1 - i); if (v) out.push(v); }
+    return out;
+  }
+  var m = { answer: null, rows: [], carries: [] };
+  if (spec.kind === 'vmult') {
+    m.answer = spec.a * spec.b;
+    var bd = digitsOf(spec.b).reverse(), ad = digitsOf(spec.a).reverse();
+    if (spec.way === 'partial') {
+      for (var i = 0; i < bd.length; i++) {
+        for (var j = 0; j < ad.length; j++) {
+          var bv = bd[i] * Math.pow(10, i), av = ad[j] * Math.pow(10, j);
+          if (bv && av) m.rows.push({ value: bv * av, helper: bv + ' × ' + av, color: i === 0 ? 'red' : 'blue' });
+        }
+      }
+    } else {
+      for (var s = 0; s < bd.length; s++) {
+        var place = Math.pow(10, s);
+        m.rows.push({ value: spec.a * bd[s] * place, helper: spec.a + ' × ' + (bd[s] * place), color: s === 0 ? 'red' : 'blue', zeros: s });
+        var carry = 0, row = [];
+        for (var p = 0; p < ad.length; p++) {
+          var t = ad[p] * bd[s] + carry;
+          carry = Math.floor(t / 10);
+          if (p < ad.length - 1) row.push(carry);
+        }
+        m.carries.push(row);
+      }
+    }
+  } else if (spec.kind === 'vadd') {
+    m.answer = spec.a + spec.b;
+  } else if (spec.kind === 'vsub') {
+    m.answer = spec.a - spec.b;
+  } else if (spec.kind === 'area') {
+    m.top = placeParts(spec.a); m.side = placeParts(spec.b); m.cells = [];
+    for (var r = 0; r < m.side.length; r++) for (var c = 0; c < m.top.length; c++) m.cells.push({ top: m.top[c], side: m.side[r], value: m.top[c] * m.side[r] });
+    m.answer = spec.a * spec.b;
+  } else if (spec.kind === 'bar') {
+    m.answer = spec.way === 'times' ? spec.v * spec.n : Math.abs(spec.a - spec.b);
+  } else if (spec.kind === 'boxes') {
+    m.answer = spec.value;
+  }
+  return m;
+}
+function buildPiece(spec, el, sv) {
+  var m = pieceMath(spec);
+  function f(n) { return Number(n).toLocaleString('en-US'); }
+  function ans(text) { return el('span', 'ans', String(text)); }
+  function box(d, cls) { var b = el('span', 'box' + (cls ? ' ' + cls : '')); b.appendChild(ans(d)); return b; }
+  function td(child, cls) { var c = el('td', cls || null); if (child != null) { if (typeof child === 'string') c.textContent = child; else c.appendChild(child); } return c; }
+  function digits(n) { return String(n).split(''); }
+
+  if (spec.kind === 'vmult' || spec.kind === 'vadd' || spec.kind === 'vsub') {
+    var width = Math.max(String(spec.a).length, String(spec.b).length, m.answer === null ? 0 : String(m.answer).length);
+    m.rows.forEach(function (r) { width = Math.max(width, String(r.value).length); });
+    var tb = el('table', 'vt built');
+    var helpCol = spec.helpers && spec.kind === 'vmult';
+    function row(op, cells, helper, cls) {
+      var tr = el('tr', cls || null);
+      tr.appendChild(op ? td(op, 'op') : td(null));
+      for (var i = cells.length; i < width; i++) tr.appendChild(td(null));
+      cells.forEach(function (c) { tr.appendChild(c); });
+      if (helper) tr.appendChild(td('← ' + helper.text, 'hint ' + helper.color));
+      tb.appendChild(tr);
+    }
+    var showAnswer = spec.answer !== false;
+    // regroup boxes above the top number: upper row blue (tens step), lower row red (ones step) — his 8.5 sheet
+    if (spec.kind === 'vmult' && spec.way === 'regroup' && showAnswer) {
+      for (var s = m.carries.length - 1; s >= 0; s--) {
+        var cr = m.carries[s], color = s === 0 ? 'red' : 'blue', cells = [];
+        for (var i = cr.length - 1; i >= 0; i--) cells.push(td(box(cr[i] ? cr[i] : '', 'small ' + color)));
+        cells.push(td(null));
+        row('', cells, null, 'carry');
+      }
+    }
+    row('', digits(spec.a).map(function (d) { return td(d); }));
+    var bCells = digits(spec.b).map(function (d, i, all) {
+      if (spec.kind !== 'vmult') return td(d);
+      var place = all.length - 1 - i, c = el('span', 'circ ' + (place === 0 ? 'red' : 'blue'), d);
+      return td(c);
+    });
+    row(spec.kind === 'vmult' ? '×' : spec.kind === 'vadd' ? '+' : '−', bCells);
+    if (showAnswer) {
+      if (spec.kind === 'vmult' && m.rows.length > 1) {
+        m.rows.forEach(function (r, idx) {
+          var ds = digits(r.value), cells = [];
+          var printed = spec.way === 'regroup' ? (r.zeros || 0) : 0;
+          ds.forEach(function (d, k) { cells.push(k >= ds.length - printed ? td(d, 'printed') : td(box(d))); });
+          row(idx === m.rows.length - 1 ? '+' : '', cells, helpCol ? { text: r.helper, color: r.color } : null);
+        });
+      }
+      row('', digits(m.answer).map(function (d) { return td(box(d)); }), null, 'total');
+    }
+    return tb;
+  }
+
+  if (spec.kind === 'area') {
+    var wrap = el('div', 'am2');
+    var t = el('table', 'am2t');
+    var head = el('tr');
+    head.appendChild(el('th'));
+    m.top.forEach(function (v) { head.appendChild(el('th', null, f(v))); });
+    t.appendChild(head);
+    var tints = ['t1', 't2', 't3', 't4', 't5', 't6', 't7', 't8'], k = 0;
+    m.side.forEach(function (sv2) {
+      var tr = el('tr');
+      tr.appendChild(el('th', 'side', f(sv2)));
+      m.top.forEach(function (tv) {
+        var cell = el('td', tints[k % tints.length]);
+        cell.appendChild(el('div', 'lbl', f(tv) + ' × ' + f(sv2)));
+        var line = el('span', 'blank');
+        var given = spec.give.indexOf(k) >= 0;
+        line.appendChild(given ? el('span', 'given', f(tv * sv2)) : ans(f(tv * sv2)));
+        cell.appendChild(line);
+        tr.appendChild(cell);
+        k++;
+      });
+      t.appendChild(tr);
+    });
+    wrap.appendChild(t);
+    var sum = el('div', 'am2sum');
+    m.cells.forEach(function (c, i) {
+      var line = el('div', 'sl' + (i === m.cells.length - 1 ? ' last' : ''));
+      if (i === m.cells.length - 1 && m.cells.length > 1) line.appendChild(el('span', 'plus', '+'));
+      var b = el('span', 'blank'); b.appendChild(ans(f(c.value))); line.appendChild(b);
+      sum.appendChild(line);
+    });
+    var tot = el('div', 'sl total'); var tb2 = el('span', 'blank'); tb2.appendChild(ans(f(m.answer))); tot.appendChild(tb2); sum.appendChild(tot);
+    wrap.appendChild(sum);
+    return wrap;
+  }
+
+  if (spec.kind === 'bar') {
+    var W = 440, left = 78, ink = '#1d1d1f';
+    if (spec.way === 'times') {
+      var bw = Math.min(58, Math.floor((W - left - 10) / spec.n)), H = 128;
+      var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, role: 'img' });
+      svg.appendChild(sv('text', { x: 4, y: 32, 'font-size': 16 }, spec.name1));
+      svg.appendChild(sv('rect', { x: left, y: 12, width: bw, height: 30, fill: '#e3f1ef', stroke: ink, 'stroke-width': 1.5 }));
+      svg.appendChild(sv('text', { x: left + bw / 2, y: 33, 'font-size': 16, 'text-anchor': 'middle' }, f(spec.v)));
+      svg.appendChild(sv('text', { x: 4, y: 82, 'font-size': 16 }, spec.name2));
+      for (var i = 0; i < spec.n; i++) {
+        svg.appendChild(sv('rect', { x: left + i * bw, y: 62, width: bw, height: 30, fill: '#fff7e0', stroke: ink, 'stroke-width': 1.5 }));
+        svg.appendChild(sv('text', { x: left + i * bw + bw / 2, y: 83, 'font-size': 15, 'text-anchor': 'middle', 'class': 'ans' }, f(spec.v)));
+      }
+      var end = left + spec.n * bw;
+      svg.appendChild(sv('path', { d: 'M' + left + ' 98 v6 h' + (spec.n * bw) + ' v-6', fill: 'none', stroke: ink, 'stroke-width': 1.5 }));
+      svg.appendChild(sv('text', { x: (left + end) / 2, y: 122, 'font-size': 16, 'text-anchor': 'middle', 'class': 'ans' }, f(m.answer)));
+      return svg;
+    }
+    var big = Math.max(spec.a, spec.b), scale = (W - left - 20) / big, H2 = 120;
+    var svg2 = sv('svg', { viewBox: '0 0 ' + W + ' ' + H2, width: W, role: 'img' });
+    var wa = Math.max(28, spec.a * scale), wb = Math.max(28, spec.b * scale);
+    svg2.appendChild(sv('text', { x: 4, y: 32, 'font-size': 16 }, spec.name1));
+    svg2.appendChild(sv('rect', { x: left, y: 12, width: wa, height: 30, fill: '#e3f1ef', stroke: ink, 'stroke-width': 1.5 }));
+    svg2.appendChild(sv('text', { x: left + wa / 2, y: 33, 'font-size': 16, 'text-anchor': 'middle' }, f(spec.a)));
+    svg2.appendChild(sv('text', { x: 4, y: 82, 'font-size': 16 }, spec.name2));
+    svg2.appendChild(sv('rect', { x: left, y: 62, width: wb, height: 30, fill: '#fff7e0', stroke: ink, 'stroke-width': 1.5 }));
+    svg2.appendChild(sv('text', { x: left + wb / 2, y: 83, 'font-size': 16, 'text-anchor': 'middle' }, f(spec.b)));
+    var lo = Math.min(wa, wb), hi = Math.max(wa, wb), yDiff = spec.a < spec.b ? 12 : 62;
+    svg2.appendChild(sv('rect', { x: left + lo, y: yDiff, width: hi - lo, height: 30, fill: 'none', stroke: ink, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }));
+    svg2.appendChild(sv('text', { x: left + (lo + hi) / 2, y: yDiff + 21, 'font-size': 15, 'text-anchor': 'middle', 'class': 'ans' }, f(m.answer)));
+    return svg2;
+  }
+
+  if (spec.kind === 'numline') {
+    var Wn = 440, pad = 24, count = (spec.to - spec.from) / spec.step, gap = (Wn - 2 * pad) / count, Hn = 74;
+    var svg3 = sv('svg', { viewBox: '0 0 ' + Wn + ' ' + Hn, width: Wn, role: 'img' });
+    svg3.appendChild(sv('line', { x1: 8, y1: 40, x2: Wn - 8, y2: 40, stroke: '#1d1d1f', 'stroke-width': 2 }));
+    for (var q = 0; q <= count; q++) {
+      var x = pad + q * gap, val = spec.from + q * spec.step;
+      svg3.appendChild(sv('line', { x1: x, y1: 32, x2: x, y2: 48, stroke: '#1d1d1f', 'stroke-width': 1.5 }));
+      svg3.appendChild(sv('text', { x: x, y: 66, 'font-size': 13, 'text-anchor': 'middle' }, f(val)));
+    }
+    if (spec.mark !== null) {
+      var mx = pad + (spec.mark - spec.from) / spec.step * gap;
+      svg3.appendChild(sv('circle', { cx: mx, cy: 40, r: 6, fill: '#1f6f6b' }));
+      svg3.appendChild(sv('text', { x: mx, y: 22, 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle' }, f(spec.mark)));
+    }
+    return svg3;
+  }
+
+  if (spec.kind === 'boxes') {
+    var bx = el('span', 'boxes');
+    digits(m.answer).forEach(function (d) { bx.appendChild(box(d)); });
+    return bx;
+  }
+  return el('span', null, '');
+}
+var PKEYS=["kind","a","b","way","helpers","answer","give","name1","name2","n","v","from","to","step","mark","value"];
+function sv(tag,attrs,text){var e=document.createElementNS(SVGNS,tag);for(var k in attrs)if(Object.prototype.hasOwnProperty.call(attrs,k))e.setAttribute(k,String(attrs[k]));if(text!=null)e.textContent=text;return e;}
+function expandPieces(w){var ms=[].slice.call(w.querySelectorAll(".mk"));ms.forEach(function(mk){var a={};PKEYS.forEach(function(k){var v=mk.getAttribute("data-"+k);if(v!=null)a[k]=v;});
+ var p=parsePiece(a);mk.textContent="";mk.appendChild(p.ok?buildPiece(p.spec,el,sv):el("span","tip","(this picture could not be drawn)"));});}
+var OKH=["DIV","SPAN","P","B","STRONG","I","EM","U","BR","UL","OL","LI","TABLE","THEAD","TBODY","TR","TD","TH","SUP","SUB","SMALL","H4","HR"],OKS=["svg","g","rect","line","polyline","polygon","path","circle","ellipse","text","tspan","defs","marker","title"],OKA=["class","colspan","rowspan","data-rows","data-cols","viewBox","width","height","x","y","x1","y1","x2","y2","cx","cy","r","rx","ry","d","points","fill","stroke","stroke-width","stroke-dasharray","stroke-linecap","stroke-linejoin","font-size","font-weight","font-style","text-anchor","dominant-baseline","transform","opacity","fill-opacity","marker-end","marker-start","id","refX","refY","markerWidth","markerHeight","orient","markerUnits","dx","dy","letter-spacing","data-kind","data-a","data-b","data-way","data-helpers","data-answer","data-give","data-name1","data-name2","data-n","data-v","data-from","data-to","data-step","data-mark","data-value"];
+function has(list,x){return list.indexOf(x)>=0;}
+var RESERVED=["key","sheet","pg","measure","pgbody","bar","btn","ghost","tip","label","run","nm","foot","head","phead","what","what-tag","will","ex-box","ex-tag","ex-body","pblock","row","card","n","body","namebox","top","only-sheet","only-key","let","bub","num","std","how"];
+var uid=0;
+function reid(node,prefix){var els=node.querySelectorAll("[id]"),map={};for(var i=0;i<els.length;i++){var o=els[i].getAttribute("id");map[o]=prefix+o;els[i].setAttribute("id",prefix+o);}
+ if(!els.length)return node;var all=node.querySelectorAll("*");for(var j=0;j<all.length;j++){for(var k=0;k<all[j].attributes.length;k++){var at=all[j].attributes[k];
+  var v=at.value.replace(/url\(#([A-Za-z][\w-]*)\)/g,function(x,id){return map[id]?"url(#"+map[id]+")":x;});if(v!==at.value)all[j].setAttribute(at.name,v);}}return node;}
+function okValue(n,v){v=String(v);if(v.length>3000)return false;if(/javascript:|expression\(|@import|[<>\\]/i.test(v))return false;
+ if(/url\(/i.test(v)&&!/^\s*url\(#[A-Za-z][\w-]{0,40}\)\s*$/.test(v))return false;
+ if(n==="id"&&!/^[A-Za-z][\w-]{0,40}$/.test(v))return false;if(n==="class"&&!/^[\w -]{0,120}$/.test(v))return false;return true;}
+function copy(src){
+ if(src.nodeType===3)return document.createTextNode(src.nodeValue);
+ if(src.nodeType!==1)return null;
+ var svg=src.namespaceURI===SVGNS,name=svg?src.localName:src.tagName,out;
+ if(svg?!has(OKS,name):!has(OKH,name)){
+  if(svg||/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|TEMPLATE|NOSCRIPT|TEXTAREA|SELECT|BUTTON|FORM|INPUT|IMG|A|MATH)$/.test(name))return null;
+  out=document.createDocumentFragment();
+ }else{
+  out=svg?document.createElementNS(SVGNS,name):document.createElement(name.toLowerCase());
+  for(var a=0;a<src.attributes.length;a++){var at=src.attributes[a],val=at.value;if(!has(OKA,at.name)||!okValue(at.name,val))continue;
+   if(at.name==="class"){val=val.split(/\s+/).filter(function(c){return c&&RESERVED.indexOf(c)<0;}).join(" ");if(!val)continue;}
+   out.setAttribute(at.name,val);}
+ }
+ for(var c=0;c<src.childNodes.length;c++){var k=copy(src.childNodes[c]);if(k)out.appendChild(k);}
+ return out;
+}
+function clean(html){var d=new DOMParser().parseFromString("<div>"+String(html||"")+"</div>","text/html");var r=d.body.firstChild,f=document.createDocumentFragment();
+ if(r)for(var i=0;i<r.childNodes.length;i++){var k=copy(r.childNodes[i]);if(k)f.appendChild(k);}return f;}
+function grids(w){var gs=w.querySelectorAll(".grid");for(var g=0;g<gs.length;g++){var x=gs[g];
+ var rows=Math.min(20,Math.max(1,parseInt(x.getAttribute("data-rows"),10)||5)),cols=Math.min(24,Math.max(1,parseInt(x.getAttribute("data-cols"),10)||8));
+ x.style.gridTemplateColumns="repeat("+cols+",1fr)";for(var i=0;i<rows*cols;i++)x.appendChild(el("i"));}}
+function seeded(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}var s=h>>>0;return function(){s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};}
+function letters(bodies){
+ var R=seeded(WS.title),uls=[];
+ bodies.forEach(function(b){var u=b.querySelectorAll("ul.choices");for(var i=0;i<u.length;i++)uls.push(u[i]);});
+ function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(R()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+ var good=uls.filter(function(u){var li=[].slice.call(u.children);return li.length===4&&li.filter(function(x){return x.classList.contains("right");}).length===1;});
+ var n=good.length,slots=[];for(var k=0;k<Math.floor(n/4)*4;k++)slots.push(k%4);slots=slots.concat(shuf([0,1,2,3]).slice(0,n%4));
+ function run3(o){for(var i=2;i<o.length;i++)if(o[i]===o[i-1]&&o[i]===o[i-2])return true;return false;}
+ var order=shuf(slots);for(var t=0;t<200&&run3(order);t++)order=shuf(slots);
+ good.forEach(function(u,gi){var li=[].slice.call(u.children),right=li.filter(function(x){return x.classList.contains("right");})[0];
+  var wrong=shuf(li.filter(function(x){return x!==right;}));var put=wrong.slice(0,order[gi]).concat([right],wrong.slice(order[gi]));
+  put.forEach(function(x){u.appendChild(x);});});
+ uls.forEach(function(u){[].slice.call(u.children).forEach(function(x,k){x.insertBefore(el("b","let","ABCD".charAt(k)+"."),x.firstChild);x.insertBefore(el("span","bub"),x.firstChild);});});
+}
+function sizes(w){var ss=w.querySelectorAll("svg");for(var i=0;i<ss.length;i++){var v=(ss[i].getAttribute("viewBox")||"").trim().split(/[\s,]+/);
+ if(!ss[i].getAttribute("width")&&v.length===4&&+v[2]>0)ss[i].setAttribute("width",String(Math.min(+v[2],700)));}}
+function boxDigits(w){var as=[].slice.call(w.querySelectorAll("table.vt td .ans"));as.forEach(function(a){
+ var inBox=false;for(var p=a.parentNode;p&&p!==w;p=p.parentNode){if(p.classList&&p.classList.contains("box")){inBox=true;break;}}if(inBox)return;
+ var t=a.textContent.replace(/\s+/g,"");var chars=/^[0-9]{2,6}$/.test(t)?t.split(""):[a.textContent];var host=a.parentNode;
+ chars.forEach(function(ch){var b=el("span","box"),s=el("span","ans",ch);b.appendChild(s);host.insertBefore(b,a);});host.removeChild(a);});}
+function vtLines(w){var ts=w.querySelectorAll("table.vt");for(var t=0;t<ts.length;t++){var rows=ts[t].querySelectorAll("tr"),prevOp=false;
+ for(var r=0;r<rows.length;r++){var tr=rows[r],cells=tr.querySelectorAll("td,th"),isOp=false;
+  for(var c=0;c<cells.length;c++){if(cells[c].classList.contains("hint"))continue;var tx=cells[c].textContent.replace(/\s+/g,"");if(cells[c].classList.contains("op")||tx==="×"||tx==="+"||tx==="x"){isOp=true;break;}}
+  var marked=tr.classList.contains("rule");tr.classList.remove("rule");
+  if(isOp)tr.classList.add("opline");else if(marked&&!prevOp)tr.classList.add("rule-above");
+  prevOp=isOp;}}}
+function vtAlign(w){var ts=w.querySelectorAll("table.vt:not(.built)");for(var t=0;t<ts.length;t++){var tb=ts[t],trs=[].slice.call(tb.querySelectorAll("tr")),rows=[],most=0;
+ trs.forEach(function(tr){var op=null,dig=[],hints=[];[].slice.call(tr.children).forEach(function(td){
+  var tx=td.textContent.replace(/\s+/g,"");
+  if(td.classList.contains("hint")){hints.push(td);return;}
+  if(td.classList.contains("op")||tx==="×"||tx==="+"||tx==="x"||tx==="−"||tx==="-"){op=td;return;}
+  if(!tx&&!td.querySelector(".box"))return;
+  if(!td.querySelector(".box")&&/^[0-9][0-9,]+$/.test(tx)){tx.replace(/,/g,"").split("").forEach(function(d){dig.push(el("td",null,d));});return;}
+  var bx=td.querySelectorAll(".box");if(bx.length>1){[].slice.call(bx).forEach(function(b){var c=el("td");c.appendChild(b);dig.push(c);});return;}
+  dig.push(td);});
+  most=Math.max(most,dig.length);rows.push({tr:tr,op:op,dig:dig,hints:hints});});
+ rows.forEach(function(r){var cls=r.tr.className;while(r.tr.firstChild)r.tr.removeChild(r.tr.firstChild);r.tr.className=cls;
+  r.tr.appendChild(r.op||el("td"));for(var i=r.dig.length;i<most;i++)r.tr.appendChild(el("td"));
+  r.dig.forEach(function(d){r.tr.appendChild(d);});r.hints.forEach(function(h){r.tr.appendChild(h);});});}}
+function piece(html){var w=el("div","body");w.appendChild(clean(html));expandPieces(w);grids(w);sizes(w);boxDigits(w);vtAlign(w);vtLines(w);return w;}
+function fit(scope){var bs=scope.querySelectorAll(".card .body,.ex-body");for(var i=0;i<bs.length;i++){var b=bs[i];b.style.zoom="";var z=1;
+ for(var k=0;k<12&&b.scrollWidth>b.clientWidth+1&&z>0.5;k++){z=k===0?Math.max(0.5,Math.floor(96*b.clientWidth/b.scrollWidth)/100):Math.max(0.5,z-0.04);b.style.zoom=String(z);}}}
+function printOnly(cls){document.body.className=cls;window.print();}
+window.addEventListener("afterprint",function(){document.body.className="";});
+var bar=el("div","bar");
+var b1=el("button","btn","🖨️ Print the student sheet");b1.type="button";b1.onclick=function(){printOnly("only-sheet");};
+var b2=el("button","btn ghost","🖨️ Print the answer key");b2.type="button";b2.onclick=function(){printOnly("only-key");};
+bar.appendChild(b1);bar.appendChild(b2);
+bar.appendChild(el("div","tip","To keep a PDF file instead: press a button, then choose \u201cSave as PDF\u201d where it says Destination."));
+root.appendChild(bar);
+var num=0,model=WS.parts.map(function(p){
+ return {p:p,ex:p.example_html?piece(p.example_html):null,items:p.items.map(function(h){num++;return {n:num,body:piece(h)};})};
+});
+letters([].concat.apply([],model.map(function(m){return m.items.map(function(it){return it.body;});})));
+function blocks(){
+ var out=[];
+ model.forEach(function(m,pi){
+  var head=el("div","phead");var h2=el("h2");h2.appendChild(el("span","num","PART "+(pi+1)));h2.appendChild(el("span",null,m.p.title));
+  if(m.p.standard)h2.appendChild(el("span","std",m.p.standard));head.appendChild(h2);head.appendChild(el("p","how",m.p.directions));
+  if(m.ex){var ex=el("div","ex-box");ex.appendChild(el("span","ex-tag","EXAMPLE"));var eb=el("div","ex-body");eb.appendChild(reid(m.ex.cloneNode(true),"x"+(uid++)+"-"));ex.appendChild(eb);head.appendChild(ex);}
+  var cols=Math.max(1,Math.min(3,m.p.columns||1)),rows=[];
+  for(var i=0;i<m.items.length;i+=cols){var r=el("div","row");r.style.gridTemplateColumns="repeat("+cols+",1fr)";
+   m.items.slice(i,i+cols).forEach(function(it){var c=el("div","card");c.appendChild(el("span","n",String(it.n)));c.appendChild(reid(it.body.cloneNode(true),"p"+(uid++)+"-"));r.appendChild(c);});rows.push(r);}
+  var first=el("div","pblock");first.appendChild(head);if(rows.length)first.appendChild(rows.shift());out.push(first);
+  rows.forEach(function(r){out.push(r);});
+ });
+ return out;
+}
+function topHead(isKey){
+ var h=el("div","head");var top=el("header","top");var l=el("div");
+ l.appendChild(el("h1",null,(isKey?"Answer Key \u2014 ":"")+WS.title));if(WS.subtitle)l.appendChild(el("div","sub",WS.subtitle));top.appendChild(l);
+ var nb=el("div","namebox");var a=el("div",null,"Name ");a.appendChild(el("span"));nb.appendChild(a);var d=el("div",null,"Date ");d.appendChild(el("span"));nb.appendChild(d);top.appendChild(nb);
+ h.appendChild(top);
+ var w=el("div","what");w.appendChild(el("span","what-tag","TODAY WE WILL\u2026"));w.appendChild(el("p","will",WS.goal));
+ var why=el("p");var wb=el("b",null,"Why? ");why.appendChild(wb);why.appendChild(document.createTextNode(WS.why));w.appendChild(why);h.appendChild(w);
+ return h;
+}
+function runHead(isKey){var r=el("div","run");r.appendChild(el("span",null,(isKey?"Answer Key \u2014 ":"")+WS.title));var nm=el("span","nm","Name ");nm.appendChild(el("span"));r.appendChild(nm);return r;}
+var CONTENT_H=11*96-0.9*96,SAFE=14;
+function paginate(isKey,label){
+ var section=el("section",isKey?"key":"sheet"),bl=blocks(),first=topHead(isKey);
+ var m=el("div","pg measure"+(isKey?" key":""));root.appendChild(m);
+ var run=runHead(isKey),foot=el("div","foot","Page 1 of 1");m.appendChild(first);m.appendChild(run);m.appendChild(foot);
+ bl.forEach(function(b){m.appendChild(b);});
+ fit(m);
+ var hFirst=first.offsetHeight,hRun=run.offsetHeight,hFoot=foot.offsetHeight,heights=bl.map(function(b){return b.offsetHeight+8;});
+ root.removeChild(m);
+ var capFirst=CONTENT_H-hFirst-hFoot-SAFE,capRest=CONTENT_H-hRun-hFoot-SAFE,capMin=Math.min(capFirst,capRest);
+ heights=heights.map(function(h,i){if(h<=capMin)return h;var z=Math.max(0.5,Math.floor(100*capMin/h)/100);bl[i].style.zoom=String(z);return Math.ceil(h*z);});
+ var plan=planPages(heights,capFirst,capRest);
+ var tag=el("div","label",label);root.appendChild(tag);
+ plan.forEach(function(idx,k){var pg=el("div","pg");pg.appendChild(k===0?first:runHead(isKey));
+  var body=el("div","pgbody");idx.forEach(function(i){body.appendChild(bl[i]);});pg.appendChild(body);
+  pg.appendChild(el("div","foot",(isKey?"Answer key \u00b7 page ":"Page ")+(k+1)+" of "+plan.length));section.appendChild(pg);});
+ root.appendChild(section);
+ fit(section);
+}
+function fitScreen(){var z=Math.min(1,(window.innerWidth-16)/(8.5*96+16));root.style.zoom=z<1?String(Math.floor(z*100)/100):"";}
+function build(){try{paginate(false,"Student sheet");paginate(true,"Answer key");fitScreen();window.addEventListener("resize",fitScreen);tsTell({tsPreview:"ready",pages:document.querySelectorAll(".pg").length});}
+ catch(e){tsTell({tsPreview:"error",text:String(e&&e.message||e).slice(0,200)});throw e;}}
+function whenFonts(go){var done=false;function once(){if(!done){done=true;go();}}
+ if(!(document.fonts&&document.fonts.load)){once();return;}
+ Promise.all([document.fonts.load("15px Lexend"),document.fonts.load("700 15px Lexend"),document.fonts.load("800 24px Fraunces"),document.fonts.load("600 18px Fraunces")]).then(once,once);
+ setTimeout(once,4000);}
+whenFonts(build);
+})();
+</script>
+</body>
+</html>
