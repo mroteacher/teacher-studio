@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Multiplication Facts 6 to 9 Practice</title>
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--ink:#1d2433;--muted:#5b6475;--line:#d8dde8;--blue:#2563eb;--green:#15803d;--greenbg:#e8f6ec;--red:#b91c1c;--redbg:#fdecec}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.5rem;margin:8px 0 2px}.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);margin-bottom:8px}
+.q{font-size:1.25rem;font-weight:600;margin:8px 0 14px}
+.choice{display:block;width:100%;text-align:left;font:inherit;padding:14px 16px;margin:8px 0;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.choice:not(:disabled):hover{border-color:var(--blue)}.choice:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.choice.right{border-color:var(--green);background:var(--greenbg)}.choice.wrong{border-color:var(--red);background:var(--redbg)}
+.choice:disabled{cursor:default;color:var(--ink)}.fb{margin-top:12px;padding:12px;border-radius:10px}.fb.right{background:var(--greenbg)}.fb.wrong{background:var(--redbg)}
+.btn{font:inherit;font-weight:600;padding:12px 18px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.btn.ghost{background:#eef2ff;color:var(--blue)}.btn:disabled{opacity:.5;cursor:default}.row{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.done{text-align:center}.big{font-size:2rem;font-weight:700;margin:8px 0}
+.typein{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.typein input{font:inherit;font-size:1.25rem;padding:12px 14px;border:2px solid var(--line);border-radius:12px;width:12em;max-width:100%}
+.typein input:focus{outline:3px solid var(--blue);outline-offset:2px}.typein input.right{border-color:var(--green);background:var(--greenbg)}.typein input.wrong{border-color:var(--red);background:var(--redbg)}
+.ex{background:#f3f1ea;border-left:6px solid #1f7a6b;border-radius:10px;padding:12px 14px;margin:10px 0}.exlabel{display:inline-block;background:#1f7a6b;color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.05em;padding:2px 10px;border-radius:99px}
+.steps{margin:8px 0 6px;padding-left:1.4em}.steps li{margin:3px 0}.exans{font-weight:700}
+.am{display:grid;margin:4px 0 16px;max-width:440px;overflow-x:auto}.am .lab{font-weight:700;color:var(--blue);text-align:center;padding:2px 6px;align-self:end}.am .lab.side{align-self:center;text-align:right;padding-right:10px}.am .box{border:2px solid var(--ink);margin:-1px 0 0 -1px;display:flex;align-items:center;justify-content:center;font-weight:700;background:#eef4ff;padding:4px}.am .box.alt{background:#fff7e0}.am .box.unk{background:#fff;border-style:dashed;color:var(--red);font-size:1.4rem}.am .box.shown{color:var(--green);font-size:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>Multiplication Facts 6 to 9 Practice</h1>
+<p class="sub">Grade 4 · General practice: Multiplication facts 6 to 9</p>
+<div class="card" id="card" aria-live="polite"></div>
+</main>
+<script>
+var QUIZ={"title":"Multiplication Facts 6 to 9 Practice","questions":[{"question":"What is 6 × 7?","choices":["42","48","36","13"],"answer":0,"explanation":"6 × 7 is 7 groups of 6. Count by 6s seven times: 6, 12, 18, 24, 30, 36, 42. So 6 × 7 = 42."},{"question":"Maya puts 8 stickers on each page. She fills 9 pages. How many stickers does she use?","choices":["63","81","72","17"],"answer":2,"explanation":"Multiply 8 × 9. You know 8 × 10 = 80, so take away one group of 8: 80 − 8 = 72."}],"examples":[{"problem":"9 × 6","steps":["Think of 10 × 6 first.","10 × 6 = 60","9 groups is one group less, so take away 6.","60 − 6 = 54"],"answer":"54"},{"problem":"8 × 7","steps":["Split 8 into 4 + 4.","4 × 7 = 28","Double it: 28 + 28 = 56"],"answer":"56"}]};
+(function(){
+var i=0,score=0,card=document.getElementById("card");
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function fmt(n){return Number(n).toLocaleString("en-US");}
+function drawArea(a,revealAll){
+ var maxTop=Math.max.apply(null,a.top),maxSide=Math.max.apply(null,a.side);
+ var g=el("div","am");g.setAttribute("role","img");
+ g.style.gridTemplateColumns="auto "+a.top.map(function(v){
+  var chars=fmt(v).length;a.side.forEach(function(sv){chars=Math.max(chars,fmt(sv*v).length);});
+  return "minmax(max(52px,"+(chars*1.1+1.4).toFixed(1)+"ch),"+(1+3*v/maxTop).toFixed(2)+"fr)";
+ }).join(" ");
+ g.style.gridTemplateRows="auto "+a.side.map(function(v){return Math.round(48+52*v/maxSide)+"px";}).join(" ");
+ g.appendChild(el("div",null,""));
+ a.top.forEach(function(v){g.appendChild(el("div","lab",fmt(v)));});
+ var unknown=[],said=[];
+ function words(){return "The area model has "+a.top.map(fmt).join(" and ")+" on top, and "+a.side.map(fmt).join(" and ")+" on the side. The boxes are "+said.join(", ")+".";}
+ a.side.forEach(function(sv,r){
+  g.appendChild(el("div","lab side",fmt(sv)));
+  a.top.forEach(function(tv,c){
+   var k=r*a.top.length+c,val=fmt(sv*tv),hid=a.hidden.indexOf(k)>=0;
+   var b=el("div","box"+((r+c)%2?" alt":"")+(hid?" unk":""),hid?(revealAll?"? = "+val:"?"):val);
+   if(hid)unknown.push({b:b,val:val,k:k});said.push(hid&&!revealAll?"question mark":val);g.appendChild(b);
+  });
+ });
+ g.setAttribute("aria-label",words());
+ return {node:g,words:words,reveal:function(){unknown.forEach(function(u){u.b.textContent=u.val;u.b.classList.add("shown");said[u.k]=u.val;});g.setAttribute("aria-label",words());}};
+}
+function sayable(t){return String(t).replace(/(^|\s)\?(?=\s)/g,"$1question mark");}
+function answerForm_(s) {
+  return String(s == null ? '' : s).toLowerCase().replace(/[\s,$]/g, '').replace(/\.+$/, '');
+}
+function sameAnswer(given, accepted) {
+  var g = answerForm_(given);
+  if (!g) return false;
+  for (var i = 0; i < accepted.length; i++) if (answerForm_(accepted[i]) === g) return true;
+  return false;
+}
+function exampleBox(e){
+ var b=el("div","ex");b.appendChild(el("span","exlabel","EXAMPLE"));b.appendChild(el("div","q",e.problem));
+ if(e.area)b.appendChild(drawArea(e.area,true).node);
+ var ol=el("ol","steps");e.steps.forEach(function(s){ol.appendChild(el("li",null,s));});b.appendChild(ol);
+ b.appendChild(el("div","exans","Answer: "+e.answer));return b;
+}
+function showExamples(){
+ card.textContent="";
+ var top=el("div","top");top.appendChild(el("span",null,"Example first"));
+ var hear=el("button","btn ghost","🔊 Read to me");hear.type="button";
+ hear.onclick=function(){speak(QUIZ.examples.map(function(e){return "Example. "+e.problem+". "+e.steps.join(". ")+". The answer is "+e.answer+".";}).join(" "));};
+ top.appendChild(hear);card.appendChild(top);
+ QUIZ.examples.forEach(function(e){card.appendChild(exampleBox(e));});
+ var row=el("div","row");var go=el("button","btn","Start the quiz →");go.type="button";go.onclick=function(){show();};
+ row.appendChild(go);card.appendChild(row);
+}
+function done(q,right,pic){
+ if(right)score++;if(pic)pic.reveal();
+ var fb=el("div","fb "+(right?"right":"wrong"),(right?"✅ Yes! ":"Not quite. The answer is "+(q.kind==="write"?q.answerText:"ABCD"[q.answer])+". ")+q.explanation);
+ card.appendChild(fb);
+ var row=el("div","row");var next=el("button","btn",i+1<QUIZ.questions.length?"Next question →":"See my score →");next.type="button";
+ next.onclick=function(){i++;show();};row.appendChild(next);card.appendChild(row);next.focus();
+}
+function typeIn(q,pic){
+ var wrap=el("div","typein");var box=el("input");box.type="text";box.setAttribute("autocomplete","off");box.setAttribute("aria-label","Your answer");
+ var check=el("button","btn","Check my answer");check.type="button";var answered=false;
+ check.onclick=function(){
+  if(answered)return;if(!String(box.value).trim()){box.focus();return;}
+  answered=true;box.disabled=true;check.disabled=true;var right=sameAnswer(box.value,q.accept);
+  box.classList.add(right?"right":"wrong");done(q,right,pic);
+ };
+ box.onkeydown=function(e){if(e&&e.key==="Enter")check.onclick();};
+ wrap.appendChild(box);wrap.appendChild(check);card.appendChild(wrap);box.focus();
+}
+function speak(text){try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(sayable(text));u.rate=0.9;window.speechSynthesis.speak(u);}catch(e){}}
+function show(){
+ card.textContent="";
+ if(i>=QUIZ.questions.length){return finish();}
+ var q=QUIZ.questions[i],answered=false;
+ var top=el("div","top");top.appendChild(el("span",null,"Question "+(i+1)+" of "+QUIZ.questions.length));
+ var hear=el("button","btn ghost","🔊 Read to me");hear.type="button";
+ hear.onclick=function(){speak(q.question+" "+(pic?pic.words()+" ":"")+(q.kind==="write"?"Type your answer in the box.":q.choices.map(function(c,k){return "Choice "+"ABCD"[k]+". "+c;}).join(". ")));};
+ top.appendChild(hear);card.appendChild(top);
+ card.appendChild(el("div","q",q.question));
+ var pic=q.area?drawArea(q.area,false):null;if(pic)card.appendChild(pic.node);
+ if(q.kind==="write"){return typeIn(q,pic);}
+ var buttons=[];
+ q.choices.forEach(function(c,k){
+  var b=el("button","choice","ABCD"[k]+".  "+c);b.type="button";
+  b.onclick=function(){
+   if(answered)return;answered=true;
+   buttons.forEach(function(x){x.disabled=true;});
+   var right=(k===q.answer);
+   b.classList.add(right?"right":"wrong");buttons[q.answer].classList.add("right");
+   done(q,right,pic);
+  };
+  buttons.push(b);card.appendChild(b);
+ });
+}
+function finish(){
+ var d=el("div","done");d.appendChild(el("p",null,"You finished!"));
+ d.appendChild(el("div","big",score+" of "+QUIZ.questions.length+" right"));
+ var again=el("button","btn","Try again");again.type="button";again.onclick=function(){i=0;score=0;show();};
+ d.appendChild(again);card.appendChild(d);
+}
+if(QUIZ.examples&&QUIZ.examples.length){showExamples();}else{show();}
+})();
+</script>
+</body>
+</html>
